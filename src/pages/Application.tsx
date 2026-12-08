@@ -397,7 +397,8 @@ const initialState: FormState = {
     is40Percent: 'no',
     isScribe: 'no',
     stateGovEmployee: 'no',
-    sponsoredExchange: 'no',
+    // sponsoredExchange: 'no',
+     sponsoredExchange: 'yes',
     identificationMarks: '',
     examCity: '',
     sponsorNo: '',
@@ -640,7 +641,7 @@ export default function MultiStepForm() {
 
               // CHANGE IT TO:
               if (pInfo.stateGovEmployee && step0.govEmployee === undefined) personalInfoUpdates.stateGovEmployee = pInfo.stateGovEmployee;
-              if (pInfo.sponsoredExchange) personalInfoUpdates.sponsoredExchange = pInfo.sponsoredExchange;
+              if (pInfo.sponsoredExchange) personalInfoUpdates.sponsoredExchange = 'yes'; // always 'yes' (mandatory)
              if (pInfo.sponsorNo) personalInfoUpdates.sponsorNo = pInfo.sponsorNo;
 
               if (pInfo.identificationMarks) personalInfoUpdates.identificationMarks = pInfo.identificationMarks;
@@ -2257,7 +2258,7 @@ const [disabilityOptions, setDisabilityOptions] = useState<Array<{ value: string
 
   const genderOptions = ['Male', 'Female', 'Other'];
   const maritalStatusOptions = ['Married', 'Unmarried', 'Divorced', 'Widowed'];
-  const yesNoOptions = ['yes', 'no'];
+  const yesNoOptions = ['yes'];
   const examCityOptions = ['Imphal', 'Churachandpur', 'Senapati',];
   const tenPlusTwoTrackOptions = [
     '10+2 / equivalent with at least 50% marks',
@@ -3259,7 +3260,21 @@ function Step4Review({
       <FormSection number={4} title="Teacher Eligibility">
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {Object.entries(data.teacherEligibility).map(([key, val]) => {
+            // 1. ADD THIS LINE: Skip these specific document keys entirely
+            if (['tet1Cert', 'dedCert', 'tenPlusTwoCert'].includes(key)) return null;
+            
+            // 2. Keep your existing check to skip active File objects
             if (val instanceof File) return null;
+
+            // 3. Format Booleans properly (so tet1Passed shows "Yes" instead of "true")
+            let displayValue: string | number = '—';
+            
+            if (typeof val === 'boolean') {
+              displayValue = val ? 'Yes' : 'No';
+            } else if (val !== null && val !== undefined && val !== '') {
+              displayValue = String(val);
+            }
+            // if (val instanceof File) return null;
             return (
               <div key={key} className="flex flex-col">
                 <span className="text-xs font-bold mb-1" style={{ color: theme.textPrimary }}>
@@ -3375,9 +3390,7 @@ function Step4Review({
         </FormSection>
       )}
 
-      
-      
-      
+    
       <div
         className="flex gap-3 items-start p-4 rounded-lg text-sm"
         style={{ backgroundColor: '#FFF8EC', border: '1px solid #EFDCB4', color: '#8A6416' }}
