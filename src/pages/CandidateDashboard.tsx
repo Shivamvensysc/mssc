@@ -118,7 +118,7 @@ export default function CandidateDashboard() {
 
     await api.patch(
       `${BASE_URL}/auth/candidate/step-1`,
-      { personalInfo: { ...currentPersonalInfo, sponsorNo } },
+      { personalInfo: { ...currentPersonalInfo, sponsorNo, sponsoredExchange: 'yes' } },
       {
         headers: {
           'Content-Type': 'application/json',

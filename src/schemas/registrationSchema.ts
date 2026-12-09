@@ -54,15 +54,15 @@ export const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])
 
    NOTE: The printed advertisement text says "Dated: 20/07/2026".
    Per explicit instruction this constant is currently set to
-   22/07/2026 instead — confirm this against the final/amended
+   31/12/2026 instead — confirm this against the final/amended
    notification before going live, since the reference date
    directly shifts who passes/fails the age check.
 --------------------------------------------------------------- */
 
 // Fixed reference date the app treats as the notification date.
 // Age is computed AS ON this date, not the current date.
-// months are 0-indexed → 0=Jan ... 6=Jul, 7=Aug
-export const NOTIFICATION_DATE = new Date(2026, 6, 22); // 22 July 2026
+// months are 0-indexed → 0=Jan ... 6=Jul, 7=Aug ... 11=Dec
+export const NOTIFICATION_DATE = new Date(2026, 11, 31); // 31 December 2026
 
 export const MIN_AGE = 18; // not relaxable per the advertisement
 const BASE_MAX_AGE = 38; // before any relaxation
@@ -161,9 +161,9 @@ export const calculateAgeAsOfNotification = (
  * exceeding the limit. Unlike a completed-years comparison, this
  * gives NO grace period into the following year.
  *
- * Example: maxYears = 38, DOB = 19/07/1988, referenceDate = 22/07/2026
- *   cutoffDate (38th birthday) = 19/07/2026
- *   22/07/2026 > 19/07/2026 → true → exceeded, NOT eligible.
+ * Example: maxYears = 38, DOB = 19/12/1988, referenceDate = 31/12/2026
+ *   cutoffDate (38th birthday) = 19/12/2026
+ *   31/12/2026 > 19/12/2026 → true → exceeded, NOT eligible.
  */
 export const hasExceededAgeLimit = (
   dobDay: string,
@@ -263,7 +263,7 @@ export const registrationSchema = z
     // ---- Date of birth / Age rules ----
     // Per advertisement clause 3(iv): age must be between 18 and 38
     // (plus applicable relaxation) AS ON the date of notification
-    // (currently set to 22/07/2026 — see NOTIFICATION_DATE above),
+    // (currently set to 31/12/2026 — see NOTIFICATION_DATE above),
     // not the current date.
     const day = parseInt(data.dobDay, 10);
     const monthIndex = months.indexOf(data.dobMonth);
@@ -295,7 +295,7 @@ export const registrationSchema = z
       ctx.addIssue({
         path: ["dobYear"],
         code: z.ZodIssueCode.custom,
-        message: "Date of birth cannot be after the date of notification (22-07-2026)",
+        message: "Date of birth cannot be after the date of notification (31-12-2026)",
       });
       return;
     }
@@ -316,7 +316,7 @@ export const registrationSchema = z
       ctx.addIssue({
         path: ["dobYear"],
         code: z.ZodIssueCode.custom,
-        message: `Candidate must be at least ${MIN_AGE} years old as on the date of notification (22-07-2026)`,
+        message: `Candidate must be at least ${MIN_AGE} years old as on the date of notification (31-12-2026)`,
       });
     } else if (hasExceededAgeLimit(data.dobDay, data.dobMonth, data.dobYear, maxAgeLimit)) {
       // Strict day-level check: even 1 day past the max-age birthday
@@ -326,8 +326,8 @@ export const registrationSchema = z
         code: z.ZodIssueCode.custom,
         message:
           maxAgeLimit > BASE_MAX_AGE
-            ? `Age cannot exceed ${maxAgeLimit} years (including applicable relaxation) as on the date of notification (22-07-2026)`
-            : `Age cannot exceed ${BASE_MAX_AGE} years as on the date of notification (22-07-2026)`,
+            ? `Age cannot exceed ${maxAgeLimit} years (including applicable relaxation) as on the date of notification (31-12-2026)`
+            : `Age cannot exceed ${BASE_MAX_AGE} years as on the date of notification (31-12-2026)`,
       });
     }
   });

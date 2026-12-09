@@ -873,7 +873,7 @@ const handleDisability40PercentChange = (e: React.ChangeEvent<HTMLInputElement>)
 
                   {/* Field 4: DOB */}
                   <div>
-                    <label className="block font-label-md text-[14px] font-semibold text-on-surface-variant mb-2">Date of Birth<RequiredMark /></label>
+                    <label className="block font-label-md text-[14px] font-semibold text-on-surface-variant mb-2">Date of Birth(Age as on 31/12/2026)<RequiredMark /></label>
                     <div className="grid grid-cols-3 gap-3">
                       {[
                         { label: 'Day', field: 'dobDay' as const, options: days.slice(0, getMaxDaysInSelectedMonth()) },
