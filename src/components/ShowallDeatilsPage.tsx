@@ -992,7 +992,7 @@ function SectionCard({
 }) {
   return (
     <section
-      className="rounded-2xl p-6 sm:p-7 mb-6 print-avoid-break"
+      className="rounded-2xl p-4 sm:p-7 mb-6 print-avoid-break"
       style={{ backgroundColor: theme.surface, border: `1px solid ${theme.border}`, boxShadow: '0 1px 2px rgba(20,30,50,0.03)' }}
     >
       <div className="flex items-start gap-3 mb-6">
@@ -1037,7 +1037,7 @@ function VerifiedPill({ verified }: { verified?: boolean }) {
   if (verified === undefined || verified === null) return null;
   return (
     <span
-      className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ml-2 align-middle no-print"
+      className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ml-2 align-middle no-print shrink-0 whitespace-nowrap"
       style={{
         backgroundColor: verified ? theme.successBg : theme.errorBg,
         color: verified ? theme.success : theme.error,
@@ -1104,7 +1104,7 @@ function AddressBlock({ title, address }: { title: string; address?: Record<stri
       <p className="text-[11px] font-bold uppercase tracking-wide mb-3 flex items-center gap-1.5" style={{ color: theme.navyDark }}>
         <MapPin size={13} /> {title}
       </p>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         <Field label="Village / Street" value={address.street || address.village} />
         <Field label="City / Town" value={address.city} />
         <Field label="District" value={address.district} />
@@ -1296,7 +1296,7 @@ export default function ShowallDeatilsPage({
           className="print-sheet rounded-2xl overflow-hidden mb-6"
           style={{ backgroundColor: theme.surface, border: `1px solid ${theme.border}`, boxShadow: '0 1px 2px rgba(20,30,50,0.04), 0 12px 32px -12px rgba(20,30,50,0.12)' }}
         >
-          <div className="px-7 sm:px-9 pt-8 pb-7" style={{ backgroundColor: theme.navy }}>
+          <div className="px-4 sm:px-9 pt-6 sm:pt-8 pb-6 sm:pb-7" style={{ backgroundColor: theme.navy }}>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
               <div className="flex items-start gap-4">
                 <div
@@ -1308,7 +1308,7 @@ export default function ShowallDeatilsPage({
                 <div>
                  
                  
-                  <h1 className="text-2xl font-bold text-white mt-1">
+                  <h1 className="text-xl sm:text-2xl font-bold text-white mt-1">
                     {isFinal ? 'Application Submitted' : 'Application Summary'}
                   </h1>
                   {applicationData?.submissionDate && (
@@ -1319,7 +1319,7 @@ export default function ShowallDeatilsPage({
                 </div>
               </div>
 
-              <div className="no-print shrink-0 flex flex-col sm:flex-row gap-3">
+              <div className="no-print shrink-0 flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
               {canEdit && (
                 <button
                   type="button"
@@ -1347,7 +1347,7 @@ export default function ShowallDeatilsPage({
                 <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
                   <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
                     <h2 className="text-lg font-bold" style={{ color: theme.navyDark }}>
-                      Edit Sponsor Number
+                      Enter/Edit Sponsor Number
                     </h2>
                     {editWindow?.message && (
                       <p className="mt-1 text-xs text-slate-500">{editWindow.message}</p>
@@ -1358,8 +1358,9 @@ export default function ShowallDeatilsPage({
                     <input
                       type="text"
                       value={sponsorInput}
-                      onChange={(e) => setSponsorInput(e.target.value.replace(/\D/g, ''))}
+                      onChange={(e) => setSponsorInput(e.target.value.replace(/\D/g, '').slice(0, 15))}
                       inputMode="numeric"
+                      maxLength={15}
                       disabled={isSaving}
                       className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#0076b6]"
                     />
@@ -1390,17 +1391,17 @@ export default function ShowallDeatilsPage({
           </div>
 
           {/* Reference number strip */}
-          <div className="px-7 sm:px-9 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" style={{ backgroundColor: theme.goldLight }}>
+          <div className="px-4 sm:px-9 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" style={{ backgroundColor: theme.goldLight }}>
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: theme.goldDeep }}>
                 Application Reference Number
               </p>
-              <p className="text-xl font-bold tracking-wide" style={{ color: theme.navyDark }}>
+              <p className="text-lg sm:text-xl font-bold tracking-wide break-all" style={{ color: theme.navyDark }}>
                 {referenceNumber || 'Not Generated'}
               </p>
             </div>
-            <div className="flex items-center gap-3">
-              <div className="text-right">
+            <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3">
+              <div className="sm:text-right min-w-0">
                 <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: theme.goldDeep }}>
                   Registration No.
                 </p>
@@ -1425,7 +1426,7 @@ export default function ShowallDeatilsPage({
 
         {/* ============ PERSONAL DETAILS ============ */}
         <SectionCard icon={User} title="Personal Details" subtitle="As provided in the application form">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
             <Field label="Applied Post" value={merged.post} />
             <Field label="Candidate Name" value={merged.name} />
             <Field label="Date of Birth" value={merged.dob} />
@@ -1437,8 +1438,8 @@ export default function ShowallDeatilsPage({
               <Field
                 label="Mobile Number"
                 value={
-                  <span className="inline-flex items-center">
-                    <Phone size={12} className="mr-1" style={{ color: theme.textMuted }} />
+                  <span className="flex flex-wrap items-center gap-y-1 min-w-0">
+                    <Phone size={12} className="mr-1 shrink-0" style={{ color: theme.textMuted }} />
                     {merged.mobile}
                     <VerifiedPill verified={candidate.mobileVerified} />
                   </span>
@@ -1450,9 +1451,9 @@ export default function ShowallDeatilsPage({
               <Field
                 label="Email Address"
                 value={
-                  <span className="inline-flex items-center">
-                    <Mail size={12} className="mr-1" style={{ color: theme.textMuted }} />
-                    {merged.email}
+                  <span className="flex flex-wrap items-center gap-y-1 min-w-0">
+                    <Mail size={12} className="mr-1 shrink-0" style={{ color: theme.textMuted }} />
+                    <span className="break-all min-w-0">{merged.email}</span>
                     <VerifiedPill verified={candidate.emailVerified} />
                   </span>
                 }
@@ -1544,7 +1545,7 @@ export default function ShowallDeatilsPage({
         {/* ============ TEACHER ELIGIBILITY ============ */}
         {Object.values(teacherEligibility).some(v => v !== undefined && v !== null && v !== '') && (
           <SectionCard icon={ShieldCheck} title="Teacher Eligibility">
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
               <Field label="TET 1 Passed" value={renderBoolean(teacherEligibility.tet1Passed)} />
               <Field label="10+2 / Equivalent Track" value={teacherEligibility.tenPlusTwoTrack} />
               <Field label="D.Ed. / D.El.Ed. Qualification" value={teacherEligibility.dedQual} />
@@ -1576,7 +1577,7 @@ export default function ShowallDeatilsPage({
                 })}
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
                 <Field label="Employer / Designation" value={(rawExperience as any).employerDesignation} />
                 <Field label="Service Period (Months)" value={(rawExperience as any).servicePeriodMonths} />
                 <Field label="Reason for Leaving" value={(rawExperience as any).reasonForLeaving} />
@@ -1602,7 +1603,7 @@ export default function ShowallDeatilsPage({
         {/* ============ PAYMENT ============ */}
         {step3.status && (
           <SectionCard icon={CreditCard} title="Payment Details">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
               {step3.amount && (
                 <Field
                   label="Amount"

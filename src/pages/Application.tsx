@@ -2079,6 +2079,9 @@ function Step1Application({
 }) {
   const [stateOptions, setStateOptions] = useState<Array<{ value: string; label: string }>>([]);
   const [districtOptions, setDistrictOptions] = useState<Array<{ value: string; label: string }>>([]);
+  // Separate district list for the correspondence address so choosing its state never alters the permanent address districts
+  const [correspondDistrictOptions, setCorrespondDistrictOptions] = useState<Array<{ value: string; label: string }>>([]);
+  const [loadingCorrespondDistricts, setLoadingCorrespondDistricts] = useState(false);
   const [reservationOptions, setReservationOptions] = useState<Array<{ value: string; label: string }>>([]);
   const [loadingStates, setLoadingStates] = useState({ states: false, districts: false, categories: false , disabilities: false});
   const [statesMap, setStatesMap] = useState<Record<string, number>>({});
@@ -2253,6 +2256,37 @@ const [disabilityOptions, setDisabilityOptions] = useState<Array<{ value: string
       }));
     }
   }, [data.address.permanent, data.address.sameAsPermanent]);
+
+  // Load districts for the correspondence address state (kept independent of the permanent address)
+  useEffect(() => {
+    const stateId = statesMap[data.address.correspond.state];
+    if (data.address.sameAsPermanent || !stateId) {
+      setCorrespondDistrictOptions([]);
+      return;
+    }
+    let cancelled = false;
+    setLoadingCorrespondDistricts(true);
+    setCorrespondDistrictOptions([]);
+    apiService
+      .getDistricts(stateId)
+      .then((response: any) => {
+        if (!cancelled && response.success) {
+          setCorrespondDistrictOptions(
+            response.data.map((district: any) => ({
+              value: district.districtName,
+              label: district.districtName,
+            }))
+          );
+        }
+      })
+      .catch((error: any) => console.error('Failed to load districts:', error))
+      .finally(() => {
+        if (!cancelled) setLoadingCorrespondDistricts(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [data.address.correspond.state, data.address.sameAsPermanent, statesMap]);
 
   const sanitizeTextOnly = (value: string) => value.replace(/[0-9]/g, '');
 
@@ -2450,7 +2484,7 @@ const isDisabled = (field: string) => {
     <FormField 
       label="Sponsor No. for Employment Exchange" 
       value={data.personalInfo.sponsorNo} 
-      onChange={(e) => updateField('personalInfo', 'sponsorNo', e.target.value.replace(/\D/g, ''))} 
+      onChange={(e) => updateField('personalInfo', 'sponsorNo', e.target.value.replace(/\D/g, '').slice(0, 15))} 
       required 
       disabled={isDisabled('sponsorNo')}
       error={errors?.personalInfo?.sponsorNo}
@@ -2500,10 +2534,9 @@ const isDisabled = (field: string) => {
             address={data.address.correspond}
             onChange={(field, value) => updateField('address', field, value, 'correspond')}
             disabled={data.address.sameAsPermanent}
-            loadingStates={loadingStates}
+            loadingStates={data.address.sameAsPermanent ? loadingStates : { ...loadingStates, districts: loadingCorrespondDistricts }}
             stateOptions={stateOptions}
-            districtOptions={districtOptions}
-            onStateChange={handleStateChange}
+            districtOptions={data.address.sameAsPermanent ? districtOptions : correspondDistrictOptions}
             errors={errors?.address?.correspond as Partial<Record<keyof Address, string>>}
           />
         </div>
