@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { getRegistrationCloseLabel } from '../config/registrationConfig';
 import { 
   AlertTriangle, 
   Calendar, 
@@ -11,7 +10,9 @@ import {
 } from 'lucide-react';
 
 export default function RegistrationClosed() {
-  const closeLabel = getRegistrationCloseLabel();
+  // Closing Date for Submission: 30/12/2026 (05:00 PM)
+  const closeDate = '30/12/2026';
+  const closeTime = '05:00 PM';
   return (
     <div className="bg-slate-900 text-slate-100 font-sans min-h-screen flex items-center justify-center p-4 sm:p-8">
       
@@ -55,13 +56,13 @@ export default function RegistrationClosed() {
             </div>
             <div>
               <span className="text-[11px] font-semibold uppercase text-slate-400 tracking-wider block">
-                REGISTRATION DEADLINE
+                CLOSING DATE FOR SUBMISSION
               </span>
               <span className="text-sm font-bold text-white block mt-0.5">
-                {closeLabel ? closeLabel.date : 'September 06, 2026'}
+                {closeDate}
               </span>
               <span className="text-xs font-medium text-rose-400 block mt-1">
-                {closeLabel ? `Concluded (${closeLabel.time})` : 'Concluded (05:00 PM)'}
+                {`Concluded (${closeTime})`}
               </span>
             </div>
           </div>

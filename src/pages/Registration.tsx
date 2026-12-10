@@ -21,6 +21,11 @@ import {
   years,
   EMAIL_REGEX,
   MOBILE_REGEX,
+  MIN_AGE,
+  NOTIFICATION_DATE,
+  calculateAgeAsOfNotification,
+  hasExceededAgeLimit,
+  getMaxAgeLimit,
 } from '../schemas/registrationSchema'; // Adjust import path as needed
 
 interface RegistrationFormData {
@@ -100,6 +105,38 @@ const initialFormData: RegistrationFormData = {
   department: '',
   password: '',
   confirmPassword: ''
+};
+
+// Live DOB / age check — uses the same rules and messages as the DOB checks in registrationSchema.
+// Returns undefined when the date is incomplete/invalid (the schema reports those) or when age is eligible.
+const getDobAgeError = (data: RegistrationFormData): string | undefined => {
+  const day = parseInt(data.dobDay, 10);
+  const monthIndex = months.indexOf(data.dobMonth);
+  const year = parseInt(data.dobYear, 10);
+  if (monthIndex === -1 || !day || !year) return undefined;
+
+  const dob = new Date(year, monthIndex, day);
+  const isRealCalendarDate =
+    dob.getFullYear() === year && dob.getMonth() === monthIndex && dob.getDate() === day;
+  if (!isRealCalendarDate) return undefined;
+
+  if (dob > NOTIFICATION_DATE) {
+    return 'Date of birth cannot be after the date of notification (31-12-2026)';
+  }
+
+  const age = calculateAgeAsOfNotification(data.dobDay, data.dobMonth, data.dobYear);
+  if (age === null) return undefined;
+
+  if (age < MIN_AGE) {
+    return `Candidate must be at least ${MIN_AGE} years old as on the date of notification (31-12-2026)`;
+  }
+
+  const maxAgeLimit = getMaxAgeLimit(data);
+  if (hasExceededAgeLimit(data.dobDay, data.dobMonth, data.dobYear, maxAgeLimit)) {
+    // maxAgeLimit is always above the base limit (the schema adds a fixed relaxation to every candidate)
+    return `Age cannot exceed ${maxAgeLimit} years (including applicable relaxation) as on the date of notification (31-12-2026)`;
+  }
+  return undefined;
 };
 
 const FieldError = ({ message }: { message?: string }) =>
@@ -340,6 +377,33 @@ export default function RegistrationForm() {
       setFormData((prev) => ({ ...prev, dobDay: '' }));
     }
   }, [formData.dobMonth, formData.dobYear]);
+
+  // Show the age eligibility error as soon as a full date of birth is selected.
+  // The reservation category is chosen first because it decides the age relaxation.
+  useEffect(() => {
+    const { dobDay, dobMonth, dobYear, reservationCategory } = formData;
+
+    if (!dobDay || !dobMonth || !dobYear) {
+      // Date became incomplete: drop only a previously shown age error
+      setErrors((prev) =>
+        prev.dobYear && prev.dobYear.includes('date of notification')
+          ? { ...prev, dobYear: undefined }
+          : prev
+      );
+      return;
+    }
+    if (!reservationCategory) return;
+
+    const ageError = getDobAgeError(formData);
+    setErrors((prev) => (prev.dobYear === ageError ? prev : { ...prev, dobYear: ageError }));
+  }, [
+    formData.dobDay,
+    formData.dobMonth,
+    formData.dobYear,
+    formData.reservationCategory,
+    formData.govEmployee,
+    formData.experience,
+  ]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -849,26 +913,32 @@ const handleDisability40PercentChange = (e: React.ChangeEvent<HTMLInputElement>)
                     <FieldError message={errors.name} />
                   </div>
 
-                  {/* Field 3: Citizen */}
+                  {/* Field 3: Reservation Category */}
                   <div>
-                    <p className="font-label-md text-[14px] font-semibold text-on-surface-variant mb-2">Are you a citizen of India?<RequiredMark /></p>
-                    <div className="flex gap-6 mt-3">
-                      {['Yes'].map((opt) => (
-                        <label key={opt} className="flex items-center gap-2 cursor-not-allowed group">
-                          <input
-                            type="radio"
-                            name="citizen"
-                            value={opt}
-                            checked={formData.citizen === opt}
-                            onChange={handleInputChange}
-                            disabled
-                            className="w-5 h-5 text-[#0076b6] border-outline disabled:opacity-60 disabled:cursor-not-allowed"
-                          />
-                          <span className="font-body-md text-gray-500">{opt}</span>
-                        </label>
-                      ))}
+                    <label className="block font-label-md text-[14px] font-semibold text-on-surface-variant mb-2">Reservation Category<RequiredMark /></label>
+                    <div className="relative">
+                      <select
+                        name="reservationCategory"
+                        value={formData.reservationCategory}
+                        onChange={handleInputChange}
+                        disabled={loading.categories || isAccountCreated}
+                        className="w-full py-2.5 px-4 bg-white border border-outline-variant rounded-lg appearance-none focus:border-[#0076b6] focus:ring-2 focus:ring-[#0076b6]/20 transition-all font-body-md outline-none disabled:bg-gray-100 disabled:cursor-not-allowed"
+                      >
+                        <option value="" disabled hidden>
+                          {loading.categories ? 'Loading...' : 'Please Select'}
+                        </option>
+                        {categories.map((category) => (
+                          <option key={category.value} value={category.label}>
+                            {category.label}
+                          </option>
+                        ))}
+                      </select>
+                      <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
                     </div>
-                    <FieldError message={errors.citizen} />
+                    {error.categories && (
+                      <p className="text-error font-label-sm text-[12px] mt-1">{error.categories}</p>
+                    )}
+                    <FieldError message={errors.reservationCategory} />
                   </div>
 
                   {/* Field 4: DOB */}
@@ -984,32 +1054,26 @@ const handleDisability40PercentChange = (e: React.ChangeEvent<HTMLInputElement>)
                     <FieldError message={errors.maritalStatus} />
                   </div>
 
-                  {/* Field 9: Reservation Category */}
+                  {/* Field 9: Citizen */}
                   <div>
-                    <label className="block font-label-md text-[14px] font-semibold text-on-surface-variant mb-2">Reservation Category<RequiredMark /></label>
-                    <div className="relative">
-                      <select
-                        name="reservationCategory"
-                        value={formData.reservationCategory}
-                        onChange={handleInputChange}
-                        disabled={loading.categories || isAccountCreated}
-                        className="w-full py-2.5 px-4 bg-white border border-outline-variant rounded-lg appearance-none focus:border-[#0076b6] focus:ring-2 focus:ring-[#0076b6]/20 transition-all font-body-md outline-none disabled:bg-gray-100 disabled:cursor-not-allowed"
-                      >
-                        <option value="" disabled hidden>
-                          {loading.categories ? 'Loading...' : 'Please Select'}
-                        </option>
-                        {categories.map((category) => (
-                          <option key={category.value} value={category.label}>
-                            {category.label}
-                          </option>
-                        ))}
-                      </select>
-                      <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+                    <p className="font-label-md text-[14px] font-semibold text-on-surface-variant mb-2">Are you a citizen of India?<RequiredMark /></p>
+                    <div className="flex gap-6 mt-3">
+                      {['Yes'].map((opt) => (
+                        <label key={opt} className="flex items-center gap-2 cursor-not-allowed group">
+                          <input
+                            type="radio"
+                            name="citizen"
+                            value={opt}
+                            checked={formData.citizen === opt}
+                            onChange={handleInputChange}
+                            disabled
+                            className="w-5 h-5 text-[#0076b6] border-outline disabled:opacity-60 disabled:cursor-not-allowed"
+                          />
+                          <span className="font-body-md text-gray-500">{opt}</span>
+                        </label>
+                      ))}
                     </div>
-                    {error.categories && (
-                      <p className="text-error font-label-sm text-[12px] mt-1">{error.categories}</p>
-                    )}
-                    <FieldError message={errors.reservationCategory} />
+                    <FieldError message={errors.citizen} />
                   </div>
 
                   {/* Field 10: Select District */}
