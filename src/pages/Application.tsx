@@ -3120,7 +3120,7 @@ function Step3Payment({
           {isFeePaid ? (
             'Payment has already been completed for this application. You can proceed to the next step.'
           ) : (
-            'You will be redirected to the BSSC official payment gateway. After successful payment, your status updates to "Fee Paid" and a receipt is generated. · आपको भुगतान गेटवे पर पुनर्निर्देशित किया जाएगा।'
+            'You will be redirected to the MSSC official payment gateway. After successful payment, your status updates to "Fee Paid" and a receipt is generated. · आपको भुगतान गेटवे पर पुनर्निर्देशित किया जाएगा।'
           )}
         </div>
 
