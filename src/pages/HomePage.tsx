@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useRegistrationNotOpenYet } from '../config/registrationConfig';
 
 const faqData = [
  {
@@ -76,6 +77,7 @@ const faqData = [
 ];
 
 export const HomePage: React.FC = () => {
+ const registrationNotOpenYet = useRegistrationNotOpenYet();
  const [regNo, setRegNo] = useState<string>('');
  const [description, setDescription] = useState<string>('');
  const [activeFaqTab, setActiveFaqTab] = useState<number>(0);
@@ -107,9 +109,27 @@ export const HomePage: React.FC = () => {
              </p>
              <div className="flex flex-col sm:flex-row gap-4 pt-2 text-sm">
                {/* Updated primary button to white for contrast against the blue hero */}
-               <Link to="/register" className="bg-white text-[#0076b6] font-bold px-6 py-3.5 rounded-lg shadow-lg hover:bg-slate-100 transition text-center">
-                 Start Online Application <i className="fas fa-arrow-right ml-2"></i>
-               </Link>
+               {registrationNotOpenYet ? (
+                 <div className="relative group inline-block">
+                   <button
+                     disabled
+                     aria-disabled="true"
+                     className="w-full sm:w-auto bg-white/60 text-[#0076b6]/70 font-bold px-6 py-3.5 rounded-lg shadow-lg cursor-not-allowed transition text-center"
+                   >
+                     Start Online Application <i className="fas fa-arrow-right ml-2"></i>
+                   </button>
+                   <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:flex flex-col items-center z-20 pointer-events-none">
+                     <span className="bg-red-600 text-white text-xs font-medium px-3 py-1.5 rounded shadow-lg whitespace-nowrap">
+                       Registration opens on 11/12/2026 (05:00 AM)
+                     </span>
+                     <div className="w-2 h-2 bg-red-600 rotate-45 -mt-1"></div>
+                   </div>
+                 </div>
+               ) : (
+                 <Link to="/register" className="bg-white text-[#0076b6] font-bold px-6 py-3.5 rounded-lg shadow-lg hover:bg-slate-100 transition text-center">
+                   Start Online Application <i className="fas fa-arrow-right ml-2"></i>
+                 </Link>
+               )}
                
                
              </div>

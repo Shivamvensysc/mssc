@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useRegistrationNotOpenYet } from '../config/registrationConfig';
 
 export const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const registrationNotOpenYet = useRegistrationNotOpenYet();
 
   // Checks if the user is currently on the application form page/steps
   const isApplicationPage = location.pathname.includes('/application');
@@ -63,7 +65,25 @@ export const Header: React.FC = () => {
               
               {/* Show Registration if NOT on register page (this makes it visible on the login page) */}
               {location.pathname !== '/register' && (
-                <Link to="/register" className="bg-[#0076b6] hover:bg-[#00476D] text-white px-4 py-2 rounded-lg font-semibold transition shadow-sm">Registration</Link>
+                registrationNotOpenYet ? (
+                  <div className="relative group inline-block">
+                    <button
+                      disabled
+                      aria-disabled="true"
+                      className="bg-[#0076b6]/50 text-white/90 px-4 py-2 rounded-lg font-semibold cursor-not-allowed transition shadow-sm"
+                    >
+                      Registration
+                    </button>
+                    <div className="absolute right-0 top-full mt-2 hidden group-hover:flex flex-col items-center z-50 pointer-events-none">
+                      <div className="w-2 h-2 bg-red-600 rotate-45 -mb-1"></div>
+                      <span className="bg-red-600 text-white text-xs font-medium px-3 py-1.5 rounded shadow-lg whitespace-nowrap">
+                        Registration opens on 11/12/2026 (05:00 AM)
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <Link to="/register" className="bg-[#0076b6] hover:bg-[#00476D] text-white px-4 py-2 rounded-lg font-semibold transition shadow-sm">Registration</Link>
+                )
               )}
             </>
           )}
@@ -107,7 +127,25 @@ export const Header: React.FC = () => {
                 
                 {/* Show Mobile Registration if NOT on register page */}
                 {location.pathname !== '/register' && (
-                  <Link to="/register" onClick={() => setIsOpen(false)} className="bg-[#0076b6] hover:bg-[#00476D] text-white px-4 py-2 rounded-lg font-semibold transition shadow-sm text-center">New Registration</Link>
+                  registrationNotOpenYet ? (
+                    <div className="relative group w-full">
+                      <button
+                        disabled
+                        aria-disabled="true"
+                        className="w-full bg-[#0076b6]/50 text-white/90 px-4 py-2 rounded-lg font-semibold cursor-not-allowed transition shadow-sm text-center"
+                      >
+                        New Registration
+                      </button>
+                      <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:flex flex-col items-center z-50 pointer-events-none">
+                        <span className="bg-red-600 text-white text-xs font-medium px-3 py-1.5 rounded shadow-lg whitespace-nowrap">
+                          Registration opens on 11/12/2026 (05:00 AM)
+                        </span>
+                        <div className="w-2 h-2 bg-red-600 rotate-45 -mt-1"></div>
+                      </div>
+                    </div>
+                  ) : (
+                    <Link to="/register" onClick={() => setIsOpen(false)} className="bg-[#0076b6] hover:bg-[#00476D] text-white px-4 py-2 rounded-lg font-semibold transition shadow-sm text-center">New Registration</Link>
+                  )
                 )}
               </>
             )}

@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import "./App.css";
 
 // 1. Lazy load components with default exports
@@ -21,11 +21,15 @@ const ForgotPasswordPage = lazy(() => import("./pages/Login").then(module => ({ 
 
 //add new page  
 const RegistrationClosed = lazy(()=> import('./pages/RegistrationClosed'));
-import  { useRegistrationClosed } from './config/registrationConfig';
+import  { useRegistrationClosed, useRegistrationNotOpenYet } from './config/registrationConfig';
 
 const RegistrationRoute = () => {
   const closed = useRegistrationClosed();
-  return closed ? <RegistrationClosed /> : <RegistrationForm />;
+  const notOpenYet = useRegistrationNotOpenYet();
+  if (closed) return <RegistrationClosed />;
+  // Registration link is not active yet (see REGISTRATION_OPEN_AT in config)
+  if (notOpenYet) return <Navigate to="/" replace />;
+  return <RegistrationForm />;
 };
 
 // 3. Create a fallback UI to show while the chunk is downloading
