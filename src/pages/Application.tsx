@@ -2464,7 +2464,7 @@ const isDisabled = (field: string) => {
                   label="Do you need a Scribe?" 
                   value={data.personalInfo.isScribe} 
                   onChange={(e) => updateField('personalInfo', 'isScribe', e.target.value)} 
-                  options={yesNoOptions.map(y => ({ value: y, label: y }))}
+                  options={['yes', 'no'].map(y => ({ value: y, label: y }))}
                   required 
                   disabled={isDisabled('isScribe')}
                 />
