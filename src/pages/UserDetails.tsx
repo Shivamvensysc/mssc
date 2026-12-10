@@ -1,4 +1,5 @@
 
+
 // // import React, { useEffect, useState } from "react";
 // // import { useParams, useNavigate } from "react-router-dom";
 // // import { 
@@ -827,6 +828,8 @@
 //   );
 // }
 
+=======
+>>>>>>> main
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { 
@@ -903,6 +906,7 @@ export default function UserDetails() {
   const teacherEligibility = personalExt.teachereligibilit || personalExt.teachereligibility;
   const experience = personalExt.experience;
   const sponsorNo = personalExt.personalInfo?.sponsorNo || personalExt.sponsorNo || appData.personalInfo?.sponsorNo;
+
 
   // Format Qualifications from the `education` object into an array for the table
   const rawEducation = personalExt.education || {};

@@ -636,12 +636,16 @@ export const HomePage: React.FC = () => {
               <div className="space-y-3 text-xs text-blue-100">
                 <div>
                   <span className="block text-blue-200">Online Link Active From:</span>
-                  <span className="text-sm font-semibold text-white">31/07/2026 (05:00 PM)</span>
+                  <span className="text-sm font-semibold text-white">11/12/2026 (05:00 AM)</span>
                 </div>
                 <div>
                   <span className="block text-blue-200">Closing Date for Submission:</span>
                   {/* Kept red for urgency/closing date */}
+<<<<<<< HEAD
                   <span className="text-sm font-semibold text-red-300">06/09/2026(05:00 PM)</span>
+=======
+                  <span className="text-sm font-semibold text-red-300">30/12/2026(05:00 PM)</span>
+>>>>>>> main
                 </div>
                 <div>
                   <span className="block text-blue-200">Exams Mode & Centres:</span>
@@ -739,28 +743,60 @@ export const HomePage: React.FC = () => {
             <h2 className="text-2xl font-bold text-slate-900 tracking-tight text-center mb-10">Eligibility & Academic Benchmarks</h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
-              {/* General Criteria */}
-              <div className="bg-white p-6 rounded-xl border border-slate-200 space-y-3">
-                <h3 className="font-bold text-slate-900 text-base flex items-center gap-2 text-[#0076b6]"><i className="fas fa-user-check"></i> General Demographics</h3>
-                <ul className="list-disc list-inside space-y-2 text-slate-600">
-                  <li>Candidate must be a citizen of India.</li>
-                  <li>Must be able to speak Manipuri or any of the Tribal dialects of Manipur.</li>
-                  <li>Must be a permanent resident of Manipur (or have direct ancestors with verified lineage).</li>
-                  <li><strong>Age Limit:</strong> 18 to 38 years as on the date of notification. Upper limit relaxable by 5 years for SC/ST and 3 years for OBC.</li>
-                </ul>
-              </div>
-              
-              {/* Qualifications */}
-              <div className="bg-white p-6 rounded-xl border border-slate-200 space-y-3">
-                <h3 className="font-bold text-slate-900 text-base flex items-center gap-2 text-[#0076b6]"><i className="fas fa-certificate"></i> Educational Qualifications</h3>
-                <ul className="list-disc list-inside space-y-2 text-slate-600 text-xs leading-relaxed">
-                  <li>10+2 (or equivalent) with at least 50% marks (or 45% in accordance with NCTE Regulations, 2002).</li>
-                  <li>D.Ed. or D.El.Ed in Special Education from an RCI approved institute with a **valid RCI CRR number**.</li>
-                  <li>Compulsory 6 months training in cross-disability areas in inclusive education (if not yet completed, to be undergone post-recruitment when arranged).</li>
-                  <li>Passed Teacher Eligibility Test-1 (TET-1) conducted by the State Govt. or NCTE-approved agency.</li>
-                </ul>
-              </div>
-            </div>
+  {/* General Criteria */}
+  <div className="bg-white p-6 rounded-xl border border-slate-200 space-y-3">
+    <h3 className="font-bold text-slate-900 text-base flex items-center gap-2 text-[#0076b6]">
+      <i className="fas fa-user-check"></i> General Demographics
+    </h3>
+
+    <ul className="list-disc list-inside space-y-2 text-slate-600">
+      <li>Candidate must be a citizen of India.</li>
+      <li>Must be able to speak Manipuri or any of the Tribal dialects of Manipur.</li>
+      <li>Must be a permanent resident of Manipur (or have direct ancestors with verified lineage).</li>
+      <li>
+        <strong>Age Limit:</strong> 18 to 38 years as on the date of notification.
+        Upper limit relaxable by 5 years for SC/ST and 3 years for OBC.
+      </li>
+    </ul>
+
+    {/* Additional Age Relaxation Note */}
+<div className="mt-4 rounded-lg border border-red-300 bg-red-50 p-3">
+  <p className="text-xs leading-relaxed text-red-800">
+    <strong>Note:</strong> As per the Government of Manipur notification
+    dated 21st October 2026, a one-time upper-age relaxation of 2 years
+    applies to all direct recruitment till 31st December 2026
+    (UR: 40 years, OBC: 43 years, ST/SC: 45 years).
+  </p>
+</div>
+  </div>
+
+  {/* Qualifications */}
+  <div className="bg-white p-6 rounded-xl border border-slate-200 space-y-3">
+    <h3 className="font-bold text-slate-900 text-base flex items-center gap-2 text-[#0076b6]">
+      <i className="fas fa-certificate"></i> Educational Qualifications
+    </h3>
+
+    <ul className="list-disc list-inside space-y-2 text-slate-600 text-xs leading-relaxed">
+      <li>
+        10+2 (or equivalent) with at least 50% marks (or 45% in accordance
+        with NCTE Regulations, 2002).
+      </li>
+      <li>
+        D.Ed. or D.El.Ed in Special Education from an RCI approved institute
+        with a <strong>valid RCI CRR number</strong>.
+      </li>
+      <li>
+        Compulsory 6 months training in cross-disability areas in inclusive
+        education (if not yet completed, to be undergone post-recruitment
+        when arranged).
+      </li>
+      <li>
+        Passed Teacher Eligibility Test-1 (TET-1) conducted by the State Govt.
+        or NCTE-approved agency.
+      </li>
+    </ul>
+  </div>
+</div>
           </div>
         </section>
 

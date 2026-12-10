@@ -1,52 +1,3 @@
-// import { BrowserRouter, Routes, Route } from "react-router-dom";
-// import Layout from "./layout/Index";
-// import RegistrationForm from "./pages/Registration";
-// import { LoginPage, ForgotPasswordPage } from "./pages/Login";
-// import ApplicationForm from "./pages/Application";
-// import { HomePage } from "./pages/HomePage";
-// import AdminLoginPage from "./components/admin/adminlogin";
-// import "./App.css";
-
-// import CandidateLayout from './layout/Layout'
-// import CandidateDashboard from './pages/CandidateDashboard'
-
-// import AdminLayout from './layout/admin/Layout';
-// import Dashboard from "./pages/Dashboard";
-// import UserDetails from "./pages/UserDetails";
-
-// function App() {
-//   return (
-//     <BrowserRouter>
-//       <Routes>
-//         {/* Layout wrapper */}
-//         <Route path="/" element={<Layout />}>
-//           {/* Default route (/) */}
-//           <Route index element={<HomePage />} />
-//           <Route path="/register" element={<RegistrationForm/>} />
-//           <Route path="/admin-login" element={<AdminLoginPage />} />
-
-//           <Route path="login" element={<LoginPage />} />
-//           <Route path="forgot-password" element={<ForgotPasswordPage />} />
-//         </Route>
-
-        
-//         <Route path="/admin" element={<AdminLayout />}>
-//           <Route index element={<Dashboard />} />
-//           <Route path="candidate/:id" element={<UserDetails />} />
-//         </Route>
-
-//         <Route path="/candidate" element={<CandidateLayout/>}>
-//         <Route index element={<CandidateDashboard />} />
-//           <Route path="application" element={<ApplicationForm />} />
-//         </Route>
-
-//       </Routes>
-//     </BrowserRouter>
-//   );
-// }
-
-// export default App;
-
 import { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
@@ -68,6 +19,15 @@ const HomePage = lazy(() => import("./pages/HomePage").then(module => ({ default
 const LoginPage = lazy(() => import("./pages/Login").then(module => ({ default: module.LoginPage })));
 const ForgotPasswordPage = lazy(() => import("./pages/Login").then(module => ({ default: module.ForgotPasswordPage })));
 
+//add new page  
+const RegistrationClosed = lazy(()=> import('./pages/RegistrationClosed'));
+import  { useRegistrationClosed } from './config/registrationConfig';
+
+const RegistrationRoute = () => {
+  const closed = useRegistrationClosed();
+  return closed ? <RegistrationClosed /> : <RegistrationForm />;
+};
+
 // 3. Create a fallback UI to show while the chunk is downloading
 const LoadingFallback = () => (
   <div className="min-h-screen flex items-center justify-center bg-slate-50">
@@ -85,7 +45,8 @@ function App() {
           <Route path="/" element={<Layout />}>
             {/* Default route (/) */}
             <Route index element={<HomePage />} />
-            <Route path="/register" element={<RegistrationForm />} />
+            {/* <Route path="/register" element={<RegistrationForm />} /> */}
+            <Route path="/register" element={<RegistrationRoute />} />
             <Route path="/admin-login" element={<AdminLoginPage />} />
 
             <Route path="login" element={<LoginPage />} />
