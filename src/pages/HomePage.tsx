@@ -641,11 +641,7 @@ export const HomePage: React.FC = () => {
                 <div>
                   <span className="block text-blue-200">Closing Date for Submission:</span>
                   {/* Kept red for urgency/closing date */}
-<<<<<<< HEAD
-                  <span className="text-sm font-semibold text-red-300">06/09/2026(05:00 PM)</span>
-=======
-                  <span className="text-sm font-semibold text-red-300">30/12/2026(05:00 PM)</span>
->>>>>>> main
+                  <span className="text-sm font-semibold text-red-300">20/08/2026(05:00 PM)</span>
                 </div>
                 <div>
                   <span className="block text-blue-200">Exams Mode & Centres:</span>
