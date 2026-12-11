@@ -1128,7 +1128,7 @@ export async function generateApplicationPDF(
   if (data.dedInstitution !== "-") tetArr.push(["D.ED. / D.EL.ED. INSTITUTION :", data.dedInstitution]);
   if (data.tet1Passed !== "-") tetArr.push(["TET 1 PASSED? :", data.tet1Passed]);
   if (data.tenPlusTwoTrack !== "-") tetArr.push(["10+2 TRACK :", data.tenPlusTwoTrack]);
-  if (data.trainingNotAvailable !== "-") tetArr.push(["TRAINING NOT AVAILABLE? :", data.trainingNotAvailable]);
+  // if (data.trainingNotAvailable !== "-") tetArr.push(["TRAINING NOT AVAILABLE? :", data.trainingNotAvailable]);
 
   if (tetArr.length > 0) {
     y = sectionHeader(pdf, y, "TEACHER ELIGIBILITY");

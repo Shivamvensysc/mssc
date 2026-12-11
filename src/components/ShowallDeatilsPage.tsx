@@ -1552,7 +1552,7 @@ export default function ShowallDeatilsPage({
               <Field label="D.Ed. / D.El.Ed. Institute" value={teacherEligibility.dedInstitution} />
               <Field label="RCI CRR Number" value={teacherEligibility.rciNumber} />
               <Field label="Cross-Disability Training (Months)" value={teacherEligibility.crossDisabilityPeriod} />
-              <Field label="Training Not Available" value={renderBoolean(teacherEligibility.trainingNotAvailable)} />
+              {/* <Field label="Training Not Available" value={renderBoolean(teacherEligibility.trainingNotAvailable)} /> */}
             </div>
           </SectionCard>
         )}

@@ -209,7 +209,7 @@ const teacherEligibilityValidationSchema = z
       .default('')
       .refine((v) => !v || NUMERIC_ONLY_REGEX.test(v), 'Training period must contain only numbers, letters are not allowed'),
     rciNumber: z.string().optional().default(''),
-    trainingNotAvailable: z.boolean(),
+    // trainingNotAvailable: z.boolean(),
     tet1Passed: z.boolean(),
   })
   .superRefine((val, ctx) => {
@@ -358,7 +358,7 @@ interface FormState {
     dedInstitution: string;
     crossDisabilityPeriod: string;
     rciNumber: string;
-    trainingNotAvailable: boolean;
+    // trainingNotAvailable: boolean;
     tet1Passed: boolean;
   };
 }
@@ -438,7 +438,7 @@ const initialState: FormState = {
     dedInstitution: '',
     crossDisabilityPeriod: '',
     rciNumber: '',
-    trainingNotAvailable: false,
+    // trainingNotAvailable: false,
     tet1Passed: false,
   },
   
@@ -470,7 +470,7 @@ const FIELD_LABELS: Record<string, string> = {
   rciNumber: 'RCI CRR Number',
    dedCert: 'D.El.Ed / D.Ed Certificate',
   crossDisabilityPeriod: 'Cross-disability Inclusive Education Training Period (Months)',
-  trainingNotAvailable: 'Training Deferment Acknowledged',
+  // trainingNotAvailable: 'Training Deferment Acknowledged',
   tet1Passed: 'TET-1 Passed',
   examCity: 'Examination City',
   tet1Cert: 'TET-1 Certificate',
@@ -693,7 +693,7 @@ export default function MultiStepForm() {
                 dedInstitution: te.dedInstitution || '',
                 crossDisabilityPeriod: te.crossDisabilityPeriod || '',
                 rciNumber: te.rciNumber || '',
-                trainingNotAvailable: te.trainingNotAvailable || false,
+                // trainingNotAvailable: te.trainingNotAvailable || false,
                 tet1Passed: te.tet1Passed || false,
                 tenPlusTwoCert: null,
                 tet1Cert: null,
@@ -770,7 +770,7 @@ export default function MultiStepForm() {
         dedInstitution: formData.teacherEligibility.dedInstitution,
         crossDisabilityPeriod: formData.teacherEligibility.crossDisabilityPeriod,
         rciNumber: formData.teacherEligibility.rciNumber,
-        trainingNotAvailable: formData.teacherEligibility.trainingNotAvailable,
+        // trainingNotAvailable: formData.teacherEligibility.trainingNotAvailable,
         tet1Passed: formData.teacherEligibility.tet1Passed,
       },
       
