@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 //   "2026-12-31T23:59:59+05:30",
 // );
 export const REGISTRATION_CLOSE_AT: Date | null = new Date(
-  "2026-12-30T17:00:00+05:30",
+  "2026-12-31T17:00:00+05:30",
 );
 
 // export const REGISTRATION_CLOSE_AT: Date | null = new Date(
