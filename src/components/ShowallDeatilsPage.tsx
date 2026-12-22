@@ -1134,11 +1134,12 @@ export default function ShowallDeatilsPage({
 }: {
   applicationData: ApplicationData;
   editWindow?: EditWindow | null;
-  onSaveSponsorNo?: (sponsorNo: string) => Promise<void>;
+  onSaveSponsorNo?: (sponsorNo: string, rciNumber: string) => Promise<void>;
 }) {
   const [copied, setCopied] = useState(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [sponsorInput, setSponsorInput] = useState('');
+  const [rciInput, setRciInput] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [editError, setEditError] = useState('');
   const [isDownloading, setIsDownloading] = useState(false);
@@ -1245,6 +1246,7 @@ export default function ShowallDeatilsPage({
 
   const openEdit = () => {
     setSponsorInput(String(step1?.personalInfo?.sponsorNo ?? ''));
+    setRciInput(String(step1?.teachereligibilit?.rciNumber ?? ''));
     setEditError('');
     setIsEditOpen(true);
   };
@@ -1258,7 +1260,7 @@ export default function ShowallDeatilsPage({
     try {
       setIsSaving(true);
       setEditError('');
-      await onSaveSponsorNo?.(value);
+      await onSaveSponsorNo?.(value, rciInput.trim());
       setIsEditOpen(false);
     } catch (err: any) {
       setEditError(err?.response?.data?.message || 'Failed to update. Please try again.');
@@ -1347,7 +1349,7 @@ export default function ShowallDeatilsPage({
                 <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
                   <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
                     <h2 className="text-lg font-bold" style={{ color: theme.navyDark }}>
-                      Enter/Edit Sponsor Number
+                      Edit Sponsor Number &amp; RCI CRR Number
                     </h2>
                     {editWindow?.message && (
                       <p className="mt-1 text-xs text-slate-500">{editWindow.message}</p>
@@ -1358,9 +1360,18 @@ export default function ShowallDeatilsPage({
                     <input
                       type="text"
                       value={sponsorInput}
-                      onChange={(e) => setSponsorInput(e.target.value.replace(/\D/g, '').slice(0, 15))}
-                      inputMode="numeric"
+                      onChange={(e) => setSponsorInput(e.target.value.replace(/[^a-zA-Z0-9]/g, '').slice(0, 15))}
                       maxLength={15}
+                      disabled={isSaving}
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#0076b6]"
+                    />
+                    <label className="mt-4 block text-sm font-semibold text-slate-700">
+                      RCI CRR Number
+                    </label>
+                    <input
+                      type="text"
+                      value={rciInput}
+                      onChange={(e) => setRciInput(e.target.value)}
                       disabled={isSaving}
                       className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#0076b6]"
                     />
@@ -1668,3 +1679,4 @@ export default function ShowallDeatilsPage({
     </div>
   );
 }
+

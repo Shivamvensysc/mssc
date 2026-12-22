@@ -111,8 +111,8 @@ export default function CandidateDashboard() {
     fetchApplicationData();
   }, [navigate, BASE_URL]);
 
-  // Edit window: only the Sponsor No. can be edited (sent as a personalInfo update)
-  const handleSaveSponsorNo = async (sponsorNo: string) => {
+  // Edit window: only the Sponsor No. and RCI CRR Number can be edited (sent as a personalInfo update)
+  const handleSaveSponsorNo = async (sponsorNo: string, rciNumber: string) => {
     const token = localStorage.getItem('accessToken');
     const step0 = applicationData?.steps?.step0 || {};
     const step1 = applicationData?.steps?.step1 || {};
@@ -189,7 +189,7 @@ export default function CandidateDashboard() {
         dedQual: str(te.dedQual),
         dedInstitution: str(te.dedInstitution),
         crossDisabilityPeriod: str(te.crossDisabilityPeriod),
-        rciNumber: str(te.rciNumber),
+        rciNumber,
         trainingNotAvailable: !!te.trainingNotAvailable,
         tet1Passed: !!te.tet1Passed,
       },
@@ -214,6 +214,7 @@ export default function CandidateDashboard() {
         step1: {
           ...prev.steps?.step1,
           personalInfo: { ...prev.steps?.step1?.personalInfo, sponsorNo },
+          teachereligibilit: { ...prev.steps?.step1?.teachereligibilit, rciNumber },
         },
       },
     }));

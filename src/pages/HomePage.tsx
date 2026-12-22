@@ -180,7 +180,8 @@ export const HomePage: React.FC = () => {
                      <span>10:00 AM - 6:00 PM (Mon-Fri)</span>
                    </div>
                    <div className="text-[#0076b6] font-semibold text-xl sm:text-1xl">
-                     +91 9810732530
+                     +91 9810732530 /
+                     +91 9311064208  
                    </div>
                  </div>
 

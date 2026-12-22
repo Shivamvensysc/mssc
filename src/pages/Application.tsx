@@ -2484,7 +2484,7 @@ const isDisabled = (field: string) => {
     <FormField 
       label="Sponsor No. for Employment Exchange" 
       value={data.personalInfo.sponsorNo} 
-      onChange={(e) => updateField('personalInfo', 'sponsorNo', e.target.value.replace(/\D/g, '').slice(0, 15))} 
+      onChange={(e) => updateField('personalInfo', 'sponsorNo', e.target.value.replace(/[^a-zA-Z0-9]/g, '').slice(0, 15))} 
       required 
       disabled={isDisabled('sponsorNo')}
       error={errors?.personalInfo?.sponsorNo}
