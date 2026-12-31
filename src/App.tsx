@@ -14,6 +14,9 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const UserDetails = lazy(() => import("./pages/UserDetails"));
 const NotFoundPage = lazy(()=> import("./pages/NotFoundPage"))
 
+const BulkNotifications = lazy(() => import("./pages/BulkNotifications"));
+ 
+
 // 2. Lazy load components with NAMED exports using .then()
 const HomePage = lazy(() => import("./pages/HomePage").then(module => ({ default: module.HomePage })));
 const LoginPage = lazy(() => import("./pages/Login").then(module => ({ default: module.LoginPage })));
@@ -60,6 +63,7 @@ function App() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />} />
             <Route path="candidate/:id" element={<UserDetails />} />
+             <Route path="notifications" element={<BulkNotifications />} />
           </Route>
 
           <Route path="/candidate" element={<CandidateLayout />}>

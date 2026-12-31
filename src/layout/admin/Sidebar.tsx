@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard } from "lucide-react";
+import { LayoutDashboard, Send } from "lucide-react";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -12,6 +12,7 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
 
   const navItems = [
     { name: "Dashboard", path: "/admin", icon: <LayoutDashboard className="w-5 h-5 shrink-0" /> },
+    { name: "Notifications", path: "/admin/notifications", icon: <Send className="w-5 h-5 shrink-0" /> },
   ];
 
   return (
@@ -49,9 +50,15 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
 
         <nav className="flex-1 py-6 space-y-2 px-3 overflow-y-auto">
           {navItems.map((item) => {
+            // "/admin" is the parent of every admin page, so Dashboard only
+            // claims itself and the candidate detail pages
             const isActive =
-              location.pathname === item.path ||
-              location.pathname.startsWith(item.path + "/");
+              item.path === "/admin"
+                ? location.pathname === "/admin" ||
+                  location.pathname === "/admin/" ||
+                  location.pathname.startsWith("/admin/candidate/")
+                : location.pathname === item.path ||
+                  location.pathname.startsWith(item.path + "/");
             return (
               <Link
                 key={item.name}
